@@ -8,10 +8,12 @@ import java.util.List;
 
 import br.com.gestao.fotografia.enumattribute.EtapaPedidoEnumConverter;
 import br.com.gestao.fotografia.enumattribute.FormaPagamentoEnumConverter;
+import br.com.gestao.fotografia.enumattribute.IndExcluidoEnumConverter;
 import br.com.gestao.fotografia.enumattribute.IndSituacaoPedidoEnumConverter;
 import br.com.gestao.fotografia.enumattribute.PrioridadeEnumConverter;
 import br.com.gestao.fotografia.enums.EtapaPedidoEnum;
 import br.com.gestao.fotografia.enums.FormaPagamentoEnum;
+import br.com.gestao.fotografia.enums.IndExcluidoEnum;
 import br.com.gestao.fotografia.enums.IndSituacaoPedidoEnum;
 import br.com.gestao.fotografia.enums.PrioridadeEnum;
 import jakarta.persistence.CascadeType;
@@ -48,12 +50,8 @@ public class Pedido implements Serializable {
 	@JoinColumn(name = "CLIENTE")
 	private Cliente cliente;
 
-	@OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true)
+	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL, mappedBy = "pedido")
 	private List<ItemPedido> itens = new ArrayList<>();
-
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "USUARIO")
-	private Usuario usuario;
 
 	@Column(name = "DTH_EMISSAO")
 	private LocalDateTime dthEmissao;
@@ -80,7 +78,6 @@ public class Pedido implements Serializable {
 	@Column(name = "VLR_TOTAL_PEDIDO")
 	private BigDecimal vlrTotalPedido;
 
-	
 	@Column(name = "IND_FORMA_PAGAMENTO")
 	@Convert(converter = FormaPagamentoEnumConverter.class)
 	private FormaPagamentoEnum formaPagamento;
@@ -89,22 +86,25 @@ public class Pedido implements Serializable {
 	@Convert(converter = IndSituacaoPedidoEnumConverter.class)
 	private IndSituacaoPedidoEnum situacao;
 
+	@Column(name = "IND_EXCLUIR_S_N")
+	@Convert(converter = IndExcluidoEnumConverter.class)
+	private IndExcluidoEnum indExcluido = IndExcluidoEnum.NAO;
+
 	public Pedido() {
 		super();
 		// TODO Auto-generated constructor stub
 	}
 
 	public Pedido(Long nroIntPedido, Long nroPedido, PrioridadeEnum prioridade, Cliente cliente, List<ItemPedido> itens,
-			Usuario usuario, LocalDateTime dthEmissao, LocalDateTime dthEntregaContratada, LocalDateTime dthFim,
-			EtapaPedidoEnum etapa, String observacoes, BigDecimal vlrTotalProdutos, BigDecimal vlrDesconto,
-			BigDecimal vlrTotalPedido, FormaPagamentoEnum formaPagamento, IndSituacaoPedidoEnum situacao) {
+			LocalDateTime dthEmissao, LocalDateTime dthEntregaContratada, LocalDateTime dthFim, EtapaPedidoEnum etapa,
+			String observacoes, BigDecimal vlrTotalProdutos, BigDecimal vlrDesconto, BigDecimal vlrTotalPedido,
+			FormaPagamentoEnum formaPagamento, IndSituacaoPedidoEnum situacao, IndExcluidoEnum indExcluido) {
 		super();
 		this.nroIntPedido = nroIntPedido;
 		this.nroPedido = nroPedido;
 		this.prioridade = prioridade;
 		this.cliente = cliente;
 		this.itens = itens;
-		this.usuario = usuario;
 		this.dthEmissao = dthEmissao;
 		this.dthEntregaContratada = dthEntregaContratada;
 		this.dthFim = dthFim;
@@ -115,6 +115,7 @@ public class Pedido implements Serializable {
 		this.vlrTotalPedido = vlrTotalPedido;
 		this.formaPagamento = formaPagamento;
 		this.situacao = situacao;
+		this.indExcluido = indExcluido;
 	}
 
 	public Long getNroIntPedido() {
@@ -155,14 +156,6 @@ public class Pedido implements Serializable {
 
 	public void setItens(List<ItemPedido> itens) {
 		this.itens = itens;
-	}
-
-	public Usuario getUsuario() {
-		return usuario;
-	}
-
-	public void setUsuario(Usuario usuario) {
-		this.usuario = usuario;
 	}
 
 	public LocalDateTime getDthEmissao() {
@@ -243,6 +236,14 @@ public class Pedido implements Serializable {
 
 	public void setSituacao(IndSituacaoPedidoEnum situacao) {
 		this.situacao = situacao;
+	}
+
+	public IndExcluidoEnum getIndExcluido() {
+		return indExcluido;
+	}
+
+	public void setIndExcluido(IndExcluidoEnum indExcluido) {
+		this.indExcluido = indExcluido;
 	}
 
 	@Override

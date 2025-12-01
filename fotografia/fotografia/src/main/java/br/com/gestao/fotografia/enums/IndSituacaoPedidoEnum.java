@@ -5,21 +5,21 @@ import java.util.Optional;
 import br.com.gestao.fotografia.enumattribute.EnumAttribute;
 import br.com.gestao.fotografia.enumattribute.EnumAttributeUtil;
 
-public enum IndSituacaoPedidoEnum implements EnumAttribute<String> {
-	PAGO_PARCIAL("PP", "Pago Parcial"), 
-	AGENDADO("A", "Agendado"),
-	PAGO_TOTAL("PT", "Pago Total");
+public enum IndSituacaoPedidoEnum implements EnumAttribute<Integer> {
+	PAGO_PARCIAL(1, "Pago Parcial"), 
+	AGENDADO(2, "Agendado"),
+	PAGO_TOTAL(3, "Pago Total");
 
 	private String descricao;
 
-	private String codigo;
+	private Integer codigo;
 
-	private IndSituacaoPedidoEnum(String codigo, String descricao) {
+	private IndSituacaoPedidoEnum(Integer codigo, String descricao) {
 		this.codigo = codigo;
 		this.descricao = descricao;
 	}
 
-	public static IndSituacaoPedidoEnum get(String codigo) throws Exception {
+	public static IndSituacaoPedidoEnum get(Integer codigo) throws Exception {
 		if (codigo != null) {
 			for (IndSituacaoPedidoEnum obj : IndSituacaoPedidoEnum.values()) {
 				if (obj.codigo.equals(codigo)) {
@@ -36,11 +36,11 @@ public enum IndSituacaoPedidoEnum implements EnumAttribute<String> {
 	}
 
 	@Override
-	public String getCodigo() {
+	public Integer getCodigo() {
 		return codigo;
 	}
 
-	public static Optional<IndSituacaoPedidoEnum> obter(final String codigo) {
+	public static Optional<IndSituacaoPedidoEnum> obter(final Integer codigo) {
 		return Optional.of(EnumAttributeUtil.fromCodigo(IndSituacaoPedidoEnum.class, codigo));
 	}
 

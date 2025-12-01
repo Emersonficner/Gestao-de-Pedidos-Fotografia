@@ -8,22 +8,22 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import br.com.gestao.fotografia.entity.Usuario;
-import br.com.gestao.fotografia.enums.IndSimNaoEnum;
+import br.com.gestao.fotografia.enums.IndExcluidoEnum;
 
 @Repository
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
 	@Query("select u from Usuario u where u.indExcluido in (:nao) ORDER BY nroIntUsuario DESC")
-	List<Usuario> listaUsuarioAtivo(@Param("nao") IndSimNaoEnum nao);
+	List<Usuario> listaUsuarioAtivo(@Param("nao") IndExcluidoEnum nao);
 
 //	@Query("select u from Usuario u where u.grupo in (:listaGrupos) and u.usuario = :usuario and u.indExcluido in (:nao) ORDER BY nroIntUsuario DESC")
 //	List<Usuario> listaUsuarioManutendor(@Param("listaGrupos") List<Grupo> listaGrupos, 
 //			                             @Param("usuario") Usuario usuario,
 //			                             @Param("nao")IndSimNaoEnum nao);
 
-	@Query("SELECT DISTINCT u FROM Usuario u JOIN FETCH u.grupos gu WHERE gu.grupo IN (SELECT gu2.grupo FROM GrupoUsuario gu2 WHERE gu2.usuario = :usuario) AND u.indExcluido = :indSimNaoEnum")
-	List<Usuario> listaSolicitacoesPorGrupos(@Param("usuario") Usuario usuario,
-			@Param("indSimNaoEnum") IndSimNaoEnum indSimNaoEnum);
+//	@Query("SELECT DISTINCT u FROM Usuario u JOIN FETCH u.grupos gu WHERE gu.grupo IN (SELECT gu2.grupo FROM GrupoUsuario gu2 WHERE gu2.usuario = :usuario) AND u.indExcluido = :indSimNaoEnum")
+//	List<Usuario> listaSolicitacoesPorGrupos(@Param("usuario") Usuario usuario,
+//			@Param("indSimNaoEnum") IndSimNaoEnum indSimNaoEnum);
 
 //	@Query("select u from Usuario u where u.grupos in (:listaGrupos) and u.indExcluido = :indSimNaoEnum ORDER BY nroIntUsuario DESC")
 //	List<Usuario> listaSolicitacoesPorGrupos(@Param("usuario") Usuario usuario, @Param("indSimNaoEnum") IndSimNaoEnum indSimNaoEnum, @Param("listaGrupos") List<Grupo> listaGrupos);

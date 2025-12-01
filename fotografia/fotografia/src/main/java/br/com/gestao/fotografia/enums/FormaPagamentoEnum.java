@@ -5,22 +5,22 @@ import java.util.Optional;
 import br.com.gestao.fotografia.enumattribute.EnumAttribute;
 import br.com.gestao.fotografia.enumattribute.EnumAttributeUtil;
 
-public enum FormaPagamentoEnum implements EnumAttribute<String> {
-	DINHEIRO("D", "Dinheiro"), 
-	CARTAO("C", "Cartão"),
-	PIX("P", "pix");
+public enum FormaPagamentoEnum implements EnumAttribute<Integer> {
+	DINHEIRO(1, "Dinheiro"), 
+	CARTAO(2 ,"Cartão"),
+	PIX(3, "pix");
 	
 
 	private String descricao;
 
-	private String codigo;
+	private Integer codigo;
 
-	private FormaPagamentoEnum(String codigo, String descricao) {
+	private FormaPagamentoEnum(Integer codigo, String descricao) {
 		this.codigo = codigo;
 		this.descricao = descricao;
 	}
 
-	public static FormaPagamentoEnum get(String codigo) throws Exception {
+	public static FormaPagamentoEnum get(Integer codigo) throws Exception {
 		if (codigo != null) {
 			for (FormaPagamentoEnum obj : FormaPagamentoEnum.values()) {
 				if (obj.codigo.equals(codigo)) {
@@ -37,11 +37,11 @@ public enum FormaPagamentoEnum implements EnumAttribute<String> {
 	}
 
 	@Override
-	public String getCodigo() {
+	public Integer getCodigo() {
 		return codigo;
 	}
 
-	public static Optional<FormaPagamentoEnum> obter(final String codigo) {
+	public static Optional<FormaPagamentoEnum> obter(final Integer codigo) {
 		return Optional.of(EnumAttributeUtil.fromCodigo(FormaPagamentoEnum.class, codigo));
 	}
 

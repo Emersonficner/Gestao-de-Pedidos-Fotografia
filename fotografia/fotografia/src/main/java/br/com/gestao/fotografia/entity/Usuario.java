@@ -5,8 +5,8 @@ import java.io.Serializable;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 
-import br.com.gestao.fotografia.enumattribute.IndSimNaoEnumConverter;
-import br.com.gestao.fotografia.enums.IndSimNaoEnum;
+import br.com.gestao.fotografia.enumattribute.IndExcluidoEnumConverter;
+import br.com.gestao.fotografia.enums.IndExcluidoEnum;
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
@@ -35,15 +35,15 @@ public class Usuario implements Serializable {
 	@JsonInclude(Include.NON_NULL)
 	private String token;
 
-	@Column(name = "IND_EXCLUIDO")
-	@Convert(converter = IndSimNaoEnumConverter.class)
-	private IndSimNaoEnum indExcluido;
+	@Column(name = "IND_EXCLUIR_S_N")
+	@Convert(converter = IndExcluidoEnumConverter.class)
+	private IndExcluidoEnum indExcluido = IndExcluidoEnum.NAO;
 
 	public Usuario() {
 
 	}
 
-	public Usuario(Long nroIntUsuario, String usuario, String senha, String token, IndSimNaoEnum indExcluido) {
+	public Usuario(Long nroIntUsuario, String usuario, String senha, String token, IndExcluidoEnum indExcluido) {
 		super();
 		this.nroIntUsuario = nroIntUsuario;
 		this.usuario = usuario;
@@ -84,11 +84,11 @@ public class Usuario implements Serializable {
 		this.token = token;
 	}
 
-	public IndSimNaoEnum getIndExcluido() {
+	public IndExcluidoEnum getIndExcluido() {
 		return indExcluido;
 	}
 
-	public void setIndExcluido(IndSimNaoEnum indExcluido) {
+	public void setIndExcluido(IndExcluidoEnum indExcluido) {
 		this.indExcluido = indExcluido;
 	}
 

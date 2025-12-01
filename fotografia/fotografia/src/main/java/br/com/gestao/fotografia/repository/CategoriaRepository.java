@@ -11,7 +11,10 @@ import br.com.gestao.fotografia.enums.IndExcluidoEnum;
 
 public interface CategoriaRepository extends JpaRepository<Categoria, Long> {
 	
-	@Query("select c from Categoria c where c.indExcluido in (:nao) ORDER BY id DESC")
-	List<Categoria> listaCategoriaAtivo(@Param("nao")IndExcluidoEnum nao);
+	 @Query("SELECT c FROM Categoria c "
+	         + "WHERE c.indExcluido = :nao "
+	         + "ORDER BY c.nroIntCategoria DESC")
+	    List<Categoria> listaCategoriaAtivo(@Param("nao") IndExcluidoEnum nao);
 
 }
+

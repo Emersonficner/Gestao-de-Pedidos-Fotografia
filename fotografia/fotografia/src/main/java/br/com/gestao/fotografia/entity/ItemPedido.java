@@ -6,6 +6,7 @@ import java.util.Objects;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -17,17 +18,18 @@ import jakarta.persistence.Table;
 @Table(name = "ITEM_PEDIDO")
 public class ItemPedido implements Serializable {
 	private static final long serialVersionUID = 1L;
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "ID")
-	private Long id;
+	@Column(name = "NRO_INT_ITEM_PEDIDO")
+	private Long nroIntItemPedido;
 
-	@ManyToOne
-	@JoinColumn(name = "ID_PEDIDO")
+	@ManyToOne(fetch = FetchType.EAGER)
+	@JoinColumn(name = "NRO_INT_PEDIDO")
 	private Pedido pedido;
 
-	@ManyToOne
-	@JoinColumn(name = "ID_PRODUTO")
+	@ManyToOne(fetch = FetchType.EAGER)
+	@JoinColumn(name = "NRO_INT_PRODUTO")
 	private Produto produto;
 
 	@Column(name = "QUANTIDADE")
@@ -42,20 +44,23 @@ public class ItemPedido implements Serializable {
 	public ItemPedido() {
 	}
 
-	public ItemPedido(Pedido pedido, Produto produto, Integer quantidade, BigDecimal precoUnitario) {
+	public ItemPedido(Long nroIntItemPedido, Pedido pedido, Produto produto, Integer quantidade,
+			BigDecimal precoUnitario, BigDecimal precoTotal) {
+		super();
+		this.nroIntItemPedido = nroIntItemPedido;
 		this.pedido = pedido;
 		this.produto = produto;
 		this.quantidade = quantidade;
 		this.precoUnitario = precoUnitario;
-		this.precoTotal = precoUnitario.multiply(new BigDecimal(quantidade));
+		this.precoTotal = precoTotal;
 	}
 
-	public Long getId() {
-		return id;
+	public Long getNroIntItemPedido() {
+		return nroIntItemPedido;
 	}
 
-	public void setId(Long id) {
-		this.id = id;
+	public void setNroIntItemPedido(Long nroIntItemPedido) {
+		this.nroIntItemPedido = nroIntItemPedido;
 	}
 
 	public Pedido getPedido() {
@@ -100,7 +105,7 @@ public class ItemPedido implements Serializable {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id);
+		return Objects.hash(nroIntItemPedido);
 	}
 
 	@Override
@@ -112,7 +117,7 @@ public class ItemPedido implements Serializable {
 		if (getClass() != obj.getClass())
 			return false;
 		ItemPedido other = (ItemPedido) obj;
-		return Objects.equals(id, other.id);
+		return Objects.equals(nroIntItemPedido, other.nroIntItemPedido);
 	}
 
 }

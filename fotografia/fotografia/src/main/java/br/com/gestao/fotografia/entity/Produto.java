@@ -5,7 +5,10 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
+import br.com.gestao.fotografia.enumattribute.IndExcluidoEnumConverter;
+import br.com.gestao.fotografia.enums.IndExcluidoEnum;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -18,107 +21,119 @@ import jakarta.persistence.Table;
 @Table(name = "PRODUTO")
 public class Produto implements Serializable {
 
-    private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "ID")
-    private Long id;
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "NRO_INT_PRODUTO")
+	private Long nroIntIProduto;
 
-    @Column(name = "NOME", nullable = false, length = 150)
-    private String nome;
+	@Column(name = "NOME", nullable = false, length = 150)
+	private String nome;
 
-    @Column(name = "DESCRICAO", columnDefinition = "TEXT")
-    private String descricao;
+	@Column(name = "DESCRICAO", columnDefinition = "TEXT")
+	private String descricao;
 
-    @Column(name = "PRECO", precision = 10, scale = 2)
-    private BigDecimal preco;
+	@Column(name = "PRECO", precision = 10, scale = 2)
+	private BigDecimal preco;
 
-    @Column(name = "DT_CADASTRO")
-    private LocalDateTime dataCadastro = LocalDateTime.now();
+	@Column(name = "DT_CADASTRO")
+	private LocalDateTime dataCadastro = LocalDateTime.now();
 
-    @ManyToOne
-    @JoinColumn(name = "ID_CATEGORIA")
-    private Categoria categoria;
+	@ManyToOne
+	@JoinColumn(name = "ID_CATEGORIA")
+	private Categoria categoria;
 
-    public Produto() {
-        super();
-    }
+	@Column(name = "IND_EXCLUIR_S_N")
+	@Convert(converter = IndExcluidoEnumConverter.class)
+	private IndExcluidoEnum indExcluido = IndExcluidoEnum.NAO;
 
-    public Produto(Long id, String nome, String descricao, BigDecimal preco, 
-                   LocalDateTime dataCadastro, Categoria categoria) {
-        this.id = id;
-        this.nome = nome;
-        this.descricao = descricao;
-        this.preco = preco;
-        this.dataCadastro = dataCadastro;
-        this.categoria = categoria;
-    }
+	public Produto() {
+		super();
+	}
 
-    // Getters e Setters
-    public Long getId() {
-        return id;
-    }
+	public Produto(Long nroIntIProduto, String nome, String descricao, BigDecimal preco, LocalDateTime dataCadastro,
+			Categoria categoria, IndExcluidoEnum indExcluido) {
+		super();
+		this.nroIntIProduto = nroIntIProduto;
+		this.nome = nome;
+		this.descricao = descricao;
+		this.preco = preco;
+		this.dataCadastro = dataCadastro;
+		this.categoria = categoria;
+		this.indExcluido = indExcluido;
+	}
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+	public Long getNroIntIProduto() {
+		return nroIntIProduto;
+	}
 
-    public String getNome() {
-        return nome;
-    }
+	public void setNroIntIProduto(Long nroIntIProduto) {
+		this.nroIntIProduto = nroIntIProduto;
+	}
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
+	public String getNome() {
+		return nome;
+	}
 
-    public String getDescricao() {
-        return descricao;
-    }
+	public void setNome(String nome) {
+		this.nome = nome;
+	}
 
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
-    }
+	public String getDescricao() {
+		return descricao;
+	}
 
-    public BigDecimal getPreco() {
-        return preco;
-    }
+	public void setDescricao(String descricao) {
+		this.descricao = descricao;
+	}
 
-    public void setPreco(BigDecimal preco) {
-        this.preco = preco;
-    }
+	public BigDecimal getPreco() {
+		return preco;
+	}
 
-    public LocalDateTime getDataCadastro() {
-        return dataCadastro;
-    }
+	public void setPreco(BigDecimal preco) {
+		this.preco = preco;
+	}
 
-    public void setDataCadastro(LocalDateTime dataCadastro) {
-        this.dataCadastro = dataCadastro;
-    }
+	public LocalDateTime getDataCadastro() {
+		return dataCadastro;
+	}
 
-    public Categoria getCategoria() {
-        return categoria;
-    }
+	public void setDataCadastro(LocalDateTime dataCadastro) {
+		this.dataCadastro = dataCadastro;
+	}
 
-    public void setCategoria(Categoria categoria) {
-        this.categoria = categoria;
-    }
+	public Categoria getCategoria() {
+		return categoria;
+	}
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(id);
-    }
+	public void setCategoria(Categoria categoria) {
+		this.categoria = categoria;
+	}
 
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj)
-            return true;
-        if (obj == null)
-            return false;
-        if (getClass() != obj.getClass())
-            return false;
-        Produto other = (Produto) obj;
-        return Objects.equals(id, other.id);
-    }
+	public IndExcluidoEnum getIndExcluido() {
+		return indExcluido;
+	}
+
+	public void setIndExcluido(IndExcluidoEnum indExcluido) {
+		this.indExcluido = indExcluido;
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(nroIntIProduto);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Produto other = (Produto) obj;
+		return Objects.equals(nroIntIProduto, other.nroIntIProduto);
+	}
 }
-
